@@ -6,7 +6,7 @@
 
 ## Integrantes del Grupo
 * **Castro Pacheco Diego Armando** - GitHub: @dcastro1800-cyber
-* **Saltos Gabriel** - GitHub: @vsaltos9494
+* **Saltos Palacios Víctor Gabriel** - GitHub: @vsaltos9494
 
 ## Descripcion de los Proyectos
 * **clase10-mi-primer-backend:** Servidor basico con Express en el puerto 3000.
