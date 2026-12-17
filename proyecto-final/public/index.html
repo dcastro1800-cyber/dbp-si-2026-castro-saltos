@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario TechStore - Proyecto Final</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <h1>TechStore — Gestión de Inventario</h1>
+      <p class="subtitulo">Catálogo conectado a API REST con Node.js, Express y Fetch</p>
+    </div>
+    <div class="barra-estado">
+      <span id="estadoRed" class="badge online">En línea</span>
+      <button type="button" id="btnUbicacion" class="btn-secundario">Calcular envío desde mi ubicación</button>
+    </div>
+  </header>
+  <main class="contenedor">
+    <div id="alerta" class="alerta oculto" role="alert"></div>
+    <div id="infoEnvio" class="info-envio oculto"></div>
+    <section class="tarjeta">
+      <h2 id="tituloFormulario">Registrar Nuevo Producto</h2>
+      <form id="formProducto" novalidate>
+        <input type="hidden" id="productoId">
+        <div class="grid-form">
+          <div class="campo">
+            <label for="nombre">Nombre del producto *</label>
+            <input type="text" id="nombre" placeholder="Ej. Monitor LG 24 pulgadas" required>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <input type="text" id="categoria" placeholder="Ej. Monitores, Perifericos..." required>
+          </div>
+          <div class="campo">
+            <label for="precio">Precio (USD) *</label>
+            <input type="number" id="precio" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="campo">
+            <label for="stock">Stock disponible *</label>
+            <input type="number" id="stock" step="1" min="0" placeholder="0" required>
+          </div>
+        </div>
+        <div class="acciones-form">
+          <button type="submit" id="btnGuardar" class="btn-primario">Guardar Producto</button>
+          <button type="button" id="btnCancelar" class="btn-cancelar oculto">Cancelar Edición</button>
+        </div>
+      </form>
+    </section>
+    <section class="tarjeta">
+      <div class="cabecera-tabla">
+        <h2>Catálogo de Productos</h2>
+        <div class="filtros">
+          <input type="text" id="filtroCategoria" placeholder="Filtrar por categoría...">
+          <button type="button" id="btnFiltrar" class="btn-secundario">Filtrar</button>
+          <button type="button" id="btnLimpiarFiltro" class="btn-cancelar">Ver todos</button>
+        </div>
+      </div>
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaProductos">
+            <tr><td colspan="6" class="centrado">Cargando productos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
