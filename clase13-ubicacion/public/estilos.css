@@ -1,0 +1,31 @@
+﻿body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#mapa {
+  height: 60vh;
+  border-radius: 0.5rem;
+}
+
+#ubicar {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.online {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.offline {
+  color: #b91c1c;
+  font-weight: bold;
+}
